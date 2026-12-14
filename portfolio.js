@@ -300,7 +300,7 @@ const modalSecondary = document.getElementById("modal-secondary");
 const menuButton = document.querySelector(".menu-button");
 const mobileMenu = document.getElementById("mobile-menu");
 const railLinks = Array.from(document.querySelectorAll(".left-rail a[href^='#']"));
-const sliderProjectIds = ["betweenUs", "recognizeMe", "blooming", "takeBreath", "inFocus", "echoes", "media2d", "viewer3d", "beyond", "installation", "demo2", "demo34", "breath", "grain", "pull"];
+const sliderProjectIds = ["betweenUs", "sharingFeelings", "recognizeMe", "blooming", "takeBreath", "inFocus", "echoes", "media2d", "viewer3d", "beyond", "installation", "demo2", "demo34", "breath", "grain", "pull"];
 let currentProjectId = "echoes";
 let panelUserHidden = false;
 let panelAvailable = false;

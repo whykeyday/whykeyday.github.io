@@ -322,7 +322,7 @@ button {
     --scene-start: clamp(96px, 8vw, 132px);
     --scene-end: clamp(54px, 5vw, 82px);
     min-height: max(100svh, 740px, 56.28vw);
-    padding: 130px var(--scene-end) 64px var(--scene-start);
+    padding: clamp(106px, 12svh, 130px) var(--scene-end) 0 var(--scene-start);
     overflow: hidden;
 }
 
@@ -458,10 +458,11 @@ h2 {
 }
 
 .scene-stage {
-    position: absolute;
-    inset: auto 0 0;
+    position: relative;
     z-index: 3;
     aspect-ratio: 1672 / 941;
+    /* The upper image is sky, leaving room for copy above the interactive objects. */
+    margin: clamp(-380px, -23vw, -220px) calc(-1 * var(--scene-end)) 0 calc(-1 * var(--scene-start));
     pointer-events: none;
 }
 
@@ -1574,7 +1575,14 @@ h2 {
 }
 
 @media (min-width: 901px) {
-    .hero-copy h1 { font-size: clamp(2.4rem, 4vw, 4.55rem); }
+    .hero-copy { max-width: min(38.5vw, 560px); }
+    .hero-copy h1 {
+        font-size: clamp(2.35rem, 3.25vw, 4.2rem);
+        text-wrap: balance;
+    }
+
+    .hero-intro { margin-top: 16px; line-height: 1.65; }
+    .hero-facts { margin-top: 20px; gap: 8px; }
 
     .artifact {
         width: 56px;
@@ -1619,11 +1627,7 @@ h2 {
 
     .hero-copy { max-width: 660px; }
 
-    .scene-stage {
-        position: relative;
-        inset: auto;
-        margin: 20px calc(-1 * var(--scene-end)) 0 calc(-1 * var(--scene-start));
-    }
+    .scene-stage { margin-top: 20px; }
 
     .scene-stage::before { background: var(--scene-art) center / 100% 100% no-repeat; }
 }
@@ -1676,7 +1680,7 @@ h2 {
         inset: auto;
         z-index: 4;
         aspect-ratio: auto;
-        margin-top: 34px;
+        margin: 34px 0 0;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 22px;
