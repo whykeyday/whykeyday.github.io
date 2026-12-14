@@ -15,6 +15,22 @@ const projects = {
             { src: "assets/wearables/between-us-3.webp", alt: "The prototype garment, leash, and glove laid out together" }
         ]
     },
+    sharingFeelings: {
+        kicker: "Social wearable · DIGF-3010 · Fall 2026",
+        title: "Sharing Feelings",
+        description: "A soft cat-ear headband lets the wearer choose whether to show a sun or a thunderstorm through movement and light. Offering a heart-shaped pressure button makes a separate invitation to connect. In sun mode, a press plays a short melody. In storm mode, both people press their buttons to start a warm breathing light.",
+        tags: ["Social Wearables", "Soft Sensors", "Servo Motion", "CPX"],
+        primary: "https://blogs.ocaduwebspace.ca/digf-3010-301-2026fa/uncategorized/sharing-feelings/",
+        primaryLabel: "Read the OCAD project",
+        secondary: "https://youtu.be/H5nzGEwi1NY",
+        secondaryLabel: "Watch the two-person demo",
+        preview: "url('assets/wearables/sharing-feelings-1.webp')",
+        gallery: [
+            { src: "assets/wearables/sharing-feelings-1.webp", alt: "Keying wearing the headband with the warm lights on" },
+            { src: "assets/wearables/sharing-feelings-2.webp", alt: "The finished headband with sun and thunderstorm ears" },
+            { src: "assets/wearables/sharing-feelings-3.webp", alt: "Close-up of the handmade heart pressure buttons and soft pendants" }
+        ]
+    },
     recognizeMe: {
     "kicker": "Wearable interface · DIGF-3010 · Fall 2026",
     "title": "Recognize Me?",

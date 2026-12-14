@@ -318,8 +318,11 @@ button {
 
 .scene-section {
     position: relative;
-    min-height: 100vh;
-    padding: 130px clamp(54px, 5vw, 82px) 64px clamp(96px, 8vw, 132px);
+    --scene-art: url("assets/keying-pastel-scene.png");
+    --scene-start: clamp(96px, 8vw, 132px);
+    --scene-end: clamp(54px, 5vw, 82px);
+    min-height: max(100svh, 740px, 56.28vw);
+    padding: 130px var(--scene-end) 64px var(--scene-start);
     overflow: hidden;
 }
 
@@ -328,11 +331,7 @@ button {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background:
-        linear-gradient(90deg, rgba(255, 246, 250, 0.96), rgba(255, 246, 250, 0.78) 26%, rgba(255, 255, 255, 0.18) 48%, rgba(255, 255, 255, 0.24) 76%),
-        url("assets/keying-pastel-scene.png") center / cover no-repeat;
-    transform: scale(1.02);
-    animation: sceneDrift 16s ease-in-out infinite alternate;
+    background: linear-gradient(110deg, #fff5f8 10%, #f9f3fa 50%, #e7f3fc);
 }
 
 .scene-section::after {
@@ -460,10 +459,20 @@ h2 {
 
 .scene-stage {
     position: absolute;
-    inset: 0;
+    inset: auto 0 0;
     z-index: 3;
-    min-height: 100%;
+    aspect-ratio: 1672 / 941;
     pointer-events: none;
+}
+
+.scene-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(255, 246, 250, .76), rgba(255, 246, 250, .46) 26%, transparent 53%),
+        var(--scene-art) center / 100% 100% no-repeat;
+    mask-image: linear-gradient(transparent, #000 18%);
 }
 
 .artifact {
@@ -481,8 +490,6 @@ h2 {
     text-align: center;
     cursor: pointer;
     transform: translate(-50%, -50%);
-    animation: floatObject 4.8s ease-in-out infinite alternate;
-    animation-delay: var(--delay);
     pointer-events: auto;
 }
 
@@ -1461,15 +1468,6 @@ h2 {
     box-shadow: 0 0 18px rgba(255, 255, 255, 0.72);
 }
 
-@keyframes floatObject {
-    from {
-        transform: translate(-50%, -50%) translateY(0) rotate(-0.8deg);
-    }
-    to {
-        transform: translate(-50%, -50%) translateY(-16px) rotate(0.8deg);
-    }
-}
-
 @keyframes waveShift {
     from {
         transform: translateX(0) rotate(-9deg);
@@ -1530,15 +1528,6 @@ h2 {
     }
 }
 
-@keyframes sceneDrift {
-    from {
-        transform: scale(1.02) translate3d(0, 0, 0);
-    }
-    to {
-        transform: scale(1.055) translate3d(-18px, -10px, 0);
-    }
-}
-
 @keyframes hotspotPulse {
     0%, 100% {
         transform: translate(-50%, -50%) scale(0.82);
@@ -1582,13 +1571,61 @@ h2 {
         width: min(380px, calc(100vw - 36px));
         margin: 0;
     }
+}
+
+@media (min-width: 901px) {
+    .hero-copy h1 { font-size: clamp(2.4rem, 4vw, 4.55rem); }
+
+    .artifact {
+        width: 56px;
+        height: 56px;
+    }
+
+    .artifact::before,
+    .artifact::after { top: 50%; }
+
+    .artifact::before {
+        width: 64px;
+        height: 64px;
+    }
+
+    .artifact::after { transform: translate(-50%, -50%); }
+
+    .artifact-shape,
+    .artifact-label::before { display: none; }
+
+    .artifact-label,
+    .artifact-caption {
+        position: absolute;
+        left: 50%;
+        width: max-content;
+        transform: translate(-50%, 6px);
+    }
+
+    .artifact-label { top: calc(50% + 14px); }
+    .artifact-caption { top: calc(50% + 50px); }
+
+    .artifact:is(:hover, :focus-visible, .active) :is(.artifact-label, .artifact-caption) {
+        transform: translateX(-50%);
+    }
+}
+
+@media (min-width: 901px) and (max-aspect-ratio: 3 / 2),
+       (min-width: 901px) and (max-width: 1100px) {
+    .scene-section {
+        min-height: auto;
+        padding-bottom: 0;
+    }
+
+    .hero-copy { max-width: 660px; }
 
     .scene-stage {
-        position: absolute;
-        inset: 0;
-        min-height: 100%;
-        margin-top: 0;
+        position: relative;
+        inset: auto;
+        margin: 20px calc(-1 * var(--scene-end)) 0 calc(-1 * var(--scene-start));
     }
+
+    .scene-stage::before { background: var(--scene-art) center / 100% 100% no-repeat; }
 }
 
 @media (max-width: 900px) {
@@ -1622,6 +1659,14 @@ h2 {
         min-height: auto;
     }
 
+    .scene-section::before {
+        background:
+            linear-gradient(180deg, rgba(255, 247, 250, .62), #fff7fa min(56vw, 430px), #eef6ff),
+            var(--scene-art) center top / 100% auto no-repeat;
+    }
+
+    .scene-stage::before { display: none; }
+
     .hero-copy {
         margin-left: 0;
     }
@@ -1630,7 +1675,7 @@ h2 {
         position: relative;
         inset: auto;
         z-index: 4;
-        min-height: auto;
+        aspect-ratio: auto;
         margin-top: 34px;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1657,6 +1702,8 @@ h2 {
     .artifact::before {
         opacity: 0.32;
     }
+
+    .artifact::after { display: none; }
 
     .artifact-shape {
         width: 128px;
